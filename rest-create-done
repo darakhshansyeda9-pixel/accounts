@@ -1,0 +1,9 @@
+HTTP/1.1 201 CREATED
+Server: Werkzeug/3.1.9 Python/3.14.2
+Date: Sat, 05 Dec 2026 18:34:55 GMT
+Content-Type: application/json
+Content-Length: 135
+Location: http://localhost:5000/accounts/1
+Connection: close
+
+{"address":"123 Main Street","date_joined":"2023-01-01","email":"jdoe@example.com","id":1,"name":"John Doe","phone_number":"555-1212"}

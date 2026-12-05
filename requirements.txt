@@ -1,0 +1,9 @@
+Flask
+Flask-SQLAlchemy
+flask-talisman
+flask-cors
+gunicorn
+pynose
+coverage
+flake8
+pylint
