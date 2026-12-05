@@ -45,3 +45,20 @@ class TestAccountRoutes(TestCase):
         self.assertEqual(self.client.delete(url).status_code, 204)
         self.assertEqual(self.client.get(url).status_code, 404)
         self.assertEqual(self.client.put(url, json=DATA).status_code, 404)
+
+    def test_security_headers(self):
+        """It should return security headers"""
+        headers = self.client.get("/accounts").headers
+        self.assertEqual(headers.get("X-Frame-Options"), "SAMEORIGIN")
+        self.assertEqual(headers.get("X-Content-Type-Options"), "nosniff")
+        self.assertIn("Content-Security-Policy", headers)
+        self.assertIn("Referrer-Policy", headers)
+
+    def test_cors_policy(self):
+        """It should return a CORS header"""
+        headers = self.client.get("/accounts").headers
+        self.assertIn("Access-Control-Allow-Origin", headers)
+
+    def test_index(self):
+        """It should return the home page"""
+        self.assertEqual(self.client.get("/").status_code, 200)

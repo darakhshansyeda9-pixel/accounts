@@ -57,3 +57,9 @@ def delete_accounts(account_id):
         db.session.delete(account)
         db.session.commit()
     return "", 204
+
+
+@app.route("/")
+def index():
+    """Root URL"""
+    return jsonify(name="Account REST API Service", version="1.0"), 200
