@@ -1,0 +1,183 @@
+]633;E;kubectl get pipelinerun cd-run;859b4db2-39f7-410f-a70f-c8323d76b157]633;CNAME     SUCCEEDED   REASON      STARTTIME   COMPLETIONTIME
+cd-run   True        Succeeded   5m44s       113s
+NAME             SUCCEEDED   REASON      STARTTIME   COMPLETIONTIME
+cd-run-build     True        Succeeded   3m52s       2m6s
+cd-run-cleanup   True        Succeeded   5m43s       5m25s
+cd-run-clone     True        Succeeded   5m24s       5m12s
+cd-run-deploy    True        Succeeded   2m6s        113s
+cd-run-lint      True        Succeeded   5m12s       4m44s
+cd-run-tests     True        Succeeded   4m44s       3m52s
+===== TASK: cleanup =====
+[pod/cd-run-cleanup-pod/prepare] 2026/12/05 19:43:41 Entrypoint initialization
+[pod/cd-run-cleanup-pod/place-scripts] 2026/12/05 19:43:48 Decoded script /tekton/scripts/script-0-x887r
+===== TASK: clone =====
+[pod/cd-run-clone-pod/place-scripts] 2026/12/05 19:43:57 Decoded script /tekton/scripts/script-0-xt779
+[pod/cd-run-clone-pod/step-clone] Cloning into '/workspace/source'...
+[pod/cd-run-clone-pod/prepare] 2026/12/05 19:43:55 Entrypoint initialization
+===== TASK: lint =====
+[pod/cd-run-lint-pod/place-scripts] 2026/12/05 19:44:10 Decoded script /tekton/scripts/script-0-bvkgt
+[pod/cd-run-lint-pod/step-flake8] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[pod/cd-run-lint-pod/step-flake8] Lint passed
+[pod/cd-run-lint-pod/prepare] 2026/12/05 19:44:08 Entrypoint initialization
+===== TASK: tests =====
+[pod/cd-run-tests-pod/place-scripts] 2026/12/05 19:44:37 Decoded script /tekton/scripts/script-0-h4dfz
+[pod/cd-run-tests-pod/step-nosetests]   WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='files.pythonhosted.org', port=443): Read timed out. (read timeout=15)")': /packages/7f/9c/34f6962f9b9e9c71f6e5ed806e0d0ff03c9d1b0b2340088a0cf4bce09b18/flask-3.1.3-py3-none-any.whl.metadata
+[pod/cd-run-tests-pod/step-nosetests]   WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='files.pythonhosted.org', port=443): Read timed out. (read timeout=15)")': /packages/7f/9c/34f6962f9b9e9c71f6e5ed806e0d0ff03c9d1b0b2340088a0cf4bce09b18/flask-3.1.3-py3-none-any.whl.metadata
+[pod/cd-run-tests-pod/step-nosetests] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[pod/cd-run-tests-pod/step-nosetests] It should reject bad requests ... ok
+[pod/cd-run-tests-pod/step-nosetests] It should return a CORS header ... ok
+[pod/cd-run-tests-pod/step-nosetests] It should Create and List accounts ... ok
+[pod/cd-run-tests-pod/step-nosetests] It should return the home page ... ok
+[pod/cd-run-tests-pod/step-nosetests] It should Read, Update and Delete an account ... ok
+[pod/cd-run-tests-pod/step-nosetests] It should return security headers ... ok
+[pod/cd-run-tests-pod/step-nosetests] 
+[pod/cd-run-tests-pod/step-nosetests] Name                  Stmts   Miss  Cover   Missing
+[pod/cd-run-tests-pod/step-nosetests] ---------------------------------------------------
+[pod/cd-run-tests-pod/step-nosetests] service/__init__.py      12      0   100%
+[pod/cd-run-tests-pod/step-nosetests] service/models.py        20      0   100%
+[pod/cd-run-tests-pod/step-nosetests] service/routes.py        46      0   100%
+[pod/cd-run-tests-pod/step-nosetests] ---------------------------------------------------
+[pod/cd-run-tests-pod/step-nosetests] TOTAL                    78      0   100%
+[pod/cd-run-tests-pod/step-nosetests] ----------------------------------------
+[pod/cd-run-tests-pod/step-nosetests] Ran 6 tests in 0.967s
+[pod/cd-run-tests-pod/step-nosetests] 
+[pod/cd-run-tests-pod/step-nosetests] OK
+[pod/cd-run-tests-pod/prepare] 2026/12/05 19:44:35 Entrypoint initialization
+===== TASK: build =====
+[pod/cd-run-build-pod/prepare] 2026/12/05 19:45:28 Entrypoint initialization
+[pod/cd-run-build-pod/place-scripts] 2026/12/05 19:45:29 Decoded script /tekton/scripts/script-0-vjcfc
+[pod/cd-run-build-pod/step-buildah] STEP 1/10: FROM python:3.12-slim
+[pod/cd-run-build-pod/step-buildah] Resolved "python" as an alias (/usr/share/containers/registries.conf.d/000-shortnames.conf)
+[pod/cd-run-build-pod/step-buildah] Trying to pull docker.io/library/python:3.12-slim...
+[pod/cd-run-build-pod/step-buildah] Getting image source signatures
+[pod/cd-run-build-pod/step-buildah] Copying blob sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233
+[pod/cd-run-build-pod/step-buildah] Copying blob sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6
+[pod/cd-run-build-pod/step-buildah] Copying blob sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+[pod/cd-run-build-pod/step-buildah] Copying blob sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+[pod/cd-run-build-pod/step-buildah] Copying config sha256:d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6
+[pod/cd-run-build-pod/step-buildah] Writing manifest to image destination
+[pod/cd-run-build-pod/step-buildah] STEP 2/10: WORKDIR /app
+[pod/cd-run-build-pod/step-buildah] STEP 3/10: COPY requirements.txt .
+[pod/cd-run-build-pod/step-buildah] STEP 4/10: RUN pip install --no-cache-dir -r requirements.txt
+[pod/cd-run-build-pod/step-buildah] WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='pypi.org', port=443): Read timed out. (read timeout=15)")': /simple/flask/
+[pod/cd-run-build-pod/step-buildah] Collecting Flask (from -r requirements.txt (line 1))
+[pod/cd-run-build-pod/step-buildah]   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting Flask-SQLAlchemy (from -r requirements.txt (line 2))
+[pod/cd-run-build-pod/step-buildah]   Downloading flask_sqlalchemy-3.1.1-py3-none-any.whl.metadata (3.4 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting flask-talisman (from -r requirements.txt (line 3))
+[pod/cd-run-build-pod/step-buildah]   Downloading flask_talisman-1.1.0-py2.py3-none-any.whl.metadata (18 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting flask-cors (from -r requirements.txt (line 4))
+[pod/cd-run-build-pod/step-buildah]   Downloading flask_cors-6.0.5-py3-none-any.whl.metadata (5.4 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting gunicorn (from -r requirements.txt (line 5))
+[pod/cd-run-build-pod/step-buildah]   Downloading gunicorn-27.0.1-py3-none-any.whl.metadata (5.6 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting pynose (from -r requirements.txt (line 6))
+[pod/cd-run-build-pod/step-buildah]   Downloading pynose-1.5.6-py3-none-any.whl.metadata (19 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting coverage (from -r requirements.txt (line 7))
+[pod/cd-run-build-pod/step-buildah]   Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting flake8 (from -r requirements.txt (line 8))
+[pod/cd-run-build-pod/step-buildah]   Downloading flake8-7.5.0-py2.py3-none-any.whl.metadata (3.8 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting pylint (from -r requirements.txt (line 9))
+[pod/cd-run-build-pod/step-buildah]   Downloading pylint-4.1.5-py3-none-any.whl.metadata (12 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting blinker>=1.9.0 (from Flask->-r requirements.txt (line 1))
+[pod/cd-run-build-pod/step-buildah]   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting click>=8.1.3 (from Flask->-r requirements.txt (line 1))
+[pod/cd-run-build-pod/step-buildah]   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting itsdangerous>=2.2.0 (from Flask->-r requirements.txt (line 1))
+[pod/cd-run-build-pod/step-buildah]   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting jinja2>=3.1.2 (from Flask->-r requirements.txt (line 1))
+[pod/cd-run-build-pod/step-buildah]   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting markupsafe>=2.1.1 (from Flask->-r requirements.txt (line 1))
+[pod/cd-run-build-pod/step-buildah]   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting werkzeug>=3.1.0 (from Flask->-r requirements.txt (line 1))
+[pod/cd-run-build-pod/step-buildah]   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting sqlalchemy>=2.0.16 (from Flask-SQLAlchemy->-r requirements.txt (line 2))
+[pod/cd-run-build-pod/step-buildah]   Downloading sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.7 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting mccabe<0.8.0,>=0.7.0 (from flake8->-r requirements.txt (line 8))
+[pod/cd-run-build-pod/step-buildah]   Downloading mccabe-0.7.0-py2.py3-none-any.whl.metadata (5.0 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting pycodestyle<2.16.0,>=2.15.0 (from flake8->-r requirements.txt (line 8))
+[pod/cd-run-build-pod/step-buildah]   Downloading pycodestyle-2.15.0-py2.py3-none-any.whl.metadata (4.5 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting pyflakes<4.2.0,>=4.1.0 (from flake8->-r requirements.txt (line 8))
+[pod/cd-run-build-pod/step-buildah]   Downloading pyflakes-4.1.0-py2.py3-none-any.whl.metadata (3.7 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting astroid<=4.4,>=4.3.4 (from pylint->-r requirements.txt (line 9))
+[pod/cd-run-build-pod/step-buildah]   Downloading astroid-4.4.0-py3-none-any.whl.metadata (4.3 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting dill>=0.3.6 (from pylint->-r requirements.txt (line 9))
+[pod/cd-run-build-pod/step-buildah]   Downloading dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting isort!=5.13,<10,>=5 (from pylint->-r requirements.txt (line 9))
+[pod/cd-run-build-pod/step-buildah]   Downloading isort-9.0.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (11 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting platformdirs>=2.2 (from pylint->-r requirements.txt (line 9))
+[pod/cd-run-build-pod/step-buildah]   Downloading platformdirs-4.14.9-py3-none-any.whl.metadata (5.7 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting tomlkit>=0.10.1 (from pylint->-r requirements.txt (line 9))
+[pod/cd-run-build-pod/step-buildah]   Downloading tomlkit-0.15.3-py3-none-any.whl.metadata (3.4 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting mypy-extensions>=1.1.0 (from isort!=5.13,<10,>=5->pylint->-r requirements.txt (line 9))
+[pod/cd-run-build-pod/step-buildah]   Downloading mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+[pod/cd-run-build-pod/step-buildah] Collecting typing-extensions>=4.6.0 (from sqlalchemy>=2.0.16->Flask-SQLAlchemy->-r requirements.txt (line 2))
+[pod/cd-run-build-pod/step-buildah]   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading flask_sqlalchemy-3.1.1-py3-none-any.whl (25 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading flask_talisman-1.1.0-py2.py3-none-any.whl (18 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading flask_cors-6.0.5-py3-none-any.whl (16 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading gunicorn-27.0.1-py3-none-any.whl (263 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading pynose-1.5.6-py3-none-any.whl (130 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (266 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading flake8-7.5.0-py2.py3-none-any.whl (57 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading pylint-4.1.5-py3-none-any.whl (591 kB)
+[pod/cd-run-build-pod/step-buildah]    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 591.8/591.8 kB 44.4 MB/s eta 0:00:00
+[pod/cd-run-build-pod/step-buildah] Downloading astroid-4.4.0-py3-none-any.whl (303 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading click-8.5.1-py3-none-any.whl (126 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading dill-0.4.1-py3-none-any.whl (120 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading isort-9.0.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.7 MB)
+[pod/cd-run-build-pod/step-buildah]    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 193.3 MB/s eta 0:00:00
+[pod/cd-run-build-pod/step-buildah] Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading mccabe-0.7.0-py2.py3-none-any.whl (7.3 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading platformdirs-4.14.9-py3-none-any.whl (94 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading pycodestyle-2.15.0-py2.py3-none-any.whl (31 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading pyflakes-4.1.0-py2.py3-none-any.whl (66 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.8 MB)
+[pod/cd-run-build-pod/step-buildah]    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 316.3 MB/s eta 0:00:00
+[pod/cd-run-build-pod/step-buildah] Downloading tomlkit-0.15.3-py3-none-any.whl (55 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+[pod/cd-run-build-pod/step-buildah] Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+[pod/cd-run-build-pod/step-buildah] Installing collected packages: flask-talisman, typing-extensions, tomlkit, pynose, pyflakes, pycodestyle, platformdirs, mypy-extensions, mccabe, markupsafe, itsdangerous, gunicorn, dill, coverage, click, blinker, astroid, werkzeug, sqlalchemy, jinja2, isort, flake8, pylint, Flask, Flask-SQLAlchemy, flask-cors
+[pod/cd-run-build-pod/step-buildah] Successfully installed Flask-3.1.3 Flask-SQLAlchemy-3.1.1 astroid-4.4.0 blinker-1.9.0 click-8.5.1 coverage-7.18.0 dill-0.4.1 flake8-7.5.0 flask-cors-6.0.5 flask-talisman-1.1.0 gunicorn-27.0.1 isort-9.0.2 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 mccabe-0.7.0 mypy-extensions-1.2.0 platformdirs-4.14.9 pycodestyle-2.15.0 pyflakes-4.1.0 pylint-4.1.5 pynose-1.5.6 sqlalchemy-2.1.10 tomlkit-0.15.3 typing-extensions-4.16.0 werkzeug-3.1.9
+[pod/cd-run-build-pod/step-buildah] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[pod/cd-run-build-pod/step-buildah] 
+[pod/cd-run-build-pod/step-buildah] [notice] A new release of pip is available: 25.0.1 -> 26.3
+[pod/cd-run-build-pod/step-buildah] [notice] To update, run: pip install --upgrade pip
+[pod/cd-run-build-pod/step-buildah] STEP 5/10: COPY wsgi.py .
+[pod/cd-run-build-pod/step-buildah] STEP 6/10: COPY service ./service
+[pod/cd-run-build-pod/step-buildah] STEP 7/10: RUN useradd --uid 1000 theia && chown -R theia /app
+[pod/cd-run-build-pod/step-buildah] STEP 8/10: USER theia
+[pod/cd-run-build-pod/step-buildah] STEP 9/10: EXPOSE 8080
+[pod/cd-run-build-pod/step-buildah] STEP 10/10: CMD ["gunicorn", "--bind=0.0.0.0:8080", "wsgi:app"]
+[pod/cd-run-build-pod/step-buildah] COMMIT registry.kube-system.svc.cluster.local:80/accounts:v2
+[pod/cd-run-build-pod/step-buildah] Getting image source signatures
+[pod/cd-run-build-pod/step-buildah] Copying blob sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698
+[pod/cd-run-build-pod/step-buildah] Copying blob sha256:dc8af65e94dc68431087c659ec8fe872bd0554ddbfd8c82fdab7ce035d778857
+[pod/cd-run-build-pod/step-buildah] Copying blob sha256:e1beed03d15a898c7106b87ab2c37ddd392bd1f69b08600b6c886b5b80bc1ae6
+[pod/cd-run-build-pod/step-buildah] Copying blob sha256:7283aa26293991a17d79b1cdb1da7786e3242b5caa67439cec6964ee545ff2b8
+[pod/cd-run-build-pod/step-buildah] Copying blob sha256:726974685a7e0054e6d0fba10679d4a44ceb28d94eef5bacd1c5e656dc664d5e
+[pod/cd-run-build-pod/step-buildah] Copying config sha256:713ff21936a30d23916685de1a8765a9279516be4c792170a0b9c895118f867b
+[pod/cd-run-build-pod/step-buildah] Writing manifest to image destination
+[pod/cd-run-build-pod/step-buildah] --> 713ff21936a3
+[pod/cd-run-build-pod/step-buildah] Successfully tagged registry.kube-system.svc.cluster.local:80/accounts:v2
+[pod/cd-run-build-pod/step-buildah] 713ff21936a30d23916685de1a8765a9279516be4c792170a0b9c895118f867b
+[pod/cd-run-build-pod/step-buildah] Getting image source signatures
+[pod/cd-run-build-pod/step-buildah] Copying blob sha256:726974685a7e0054e6d0fba10679d4a44ceb28d94eef5bacd1c5e656dc664d5e
+[pod/cd-run-build-pod/step-buildah] Copying blob sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698
+[pod/cd-run-build-pod/step-buildah] Copying blob sha256:e1beed03d15a898c7106b87ab2c37ddd392bd1f69b08600b6c886b5b80bc1ae6
+[pod/cd-run-build-pod/step-buildah] Copying blob sha256:dc8af65e94dc68431087c659ec8fe872bd0554ddbfd8c82fdab7ce035d778857
+[pod/cd-run-build-pod/step-buildah] Copying blob sha256:7283aa26293991a17d79b1cdb1da7786e3242b5caa67439cec6964ee545ff2b8
+[pod/cd-run-build-pod/step-buildah] Copying config sha256:713ff21936a30d23916685de1a8765a9279516be4c792170a0b9c895118f867b
+[pod/cd-run-build-pod/step-buildah] Writing manifest to image destination
+===== TASK: deploy =====
+[pod/cd-run-deploy-pod/prepare] 2026/12/05 19:47:14 Entrypoint initialization
+[pod/cd-run-deploy-pod/step-update-image] deployment.apps/accounts patched
+[pod/cd-run-deploy-pod/step-verify] Waiting for deployment spec update to be observed...
+[pod/cd-run-deploy-pod/step-verify] Waiting for deployment "accounts" rollout to finish: 0 out of 1 new replicas have been updated...
+[pod/cd-run-deploy-pod/step-verify] Waiting for deployment "accounts" rollout to finish: 1 old replicas are pending termination...
+[pod/cd-run-deploy-pod/step-verify] Waiting for deployment "accounts" rollout to finish: 1 old replicas are pending termination...
+[pod/cd-run-deploy-pod/step-verify] deployment "accounts" successfully rolled out

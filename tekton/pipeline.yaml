@@ -1,0 +1,108 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: pipeline
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: deployer
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "list", "watch", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: deployer
+subjects:
+  - kind: ServiceAccount
+    name: pipeline
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: deployer
+---
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: cd-pipeline
+spec:
+  workspaces:
+    - name: source
+  tasks:
+    - name: cleanup
+      workspaces: [{name: source, workspace: source}]
+      taskSpec:
+        workspaces: [{name: source}]
+        steps:
+          - name: remove
+            image: alpine:3.20
+            script: find $(workspaces.source.path) -mindepth 1 -delete
+    - name: clone
+      runAfter: [cleanup]
+      workspaces: [{name: source, workspace: source}]
+      taskSpec:
+        workspaces: [{name: source}]
+        steps:
+          - name: clone
+            image: alpine/git
+            script: |
+              git clone https://github.com/darakhshansyeda9-pixel/accounts $(workspaces.source.path)
+    - name: lint
+      runAfter: [clone]
+      workspaces: [{name: source, workspace: source}]
+      taskSpec:
+        workspaces: [{name: source}]
+        steps:
+          - name: flake8
+            image: python:3.12-slim
+            workingDir: $(workspaces.source.path)
+            script: |
+              pip install -q -r requirements.txt
+              flake8 service tests && echo "Lint passed"
+    - name: tests
+      runAfter: [lint]
+      workspaces: [{name: source, workspace: source}]
+      taskSpec:
+        workspaces: [{name: source}]
+        steps:
+          - name: nosetests
+            image: python:3.12-slim
+            workingDir: $(workspaces.source.path)
+            script: |
+              pip install -q -r requirements.txt
+              nosetests
+    - name: build
+      runAfter: [tests]
+      workspaces: [{name: source, workspace: source}]
+      taskSpec:
+        workspaces: [{name: source}]
+        steps:
+          - name: buildah
+            image: quay.io/buildah/stable
+            workingDir: $(workspaces.source.path)
+            securityContext:
+              privileged: true
+            script: |
+              set -e
+              IMAGE=registry.kube-system.svc.cluster.local:80/accounts:v2
+              buildah --storage-driver=vfs bud --isolation=chroot -t $IMAGE .
+              buildah --storage-driver=vfs push --tls-verify=false $IMAGE
+    - name: deploy
+      runAfter: [build]
+      taskSpec:
+        steps:
+          - name: update-image
+            image: registry.k8s.io/kubectl:v1.34.0
+            command: ["kubectl"]
+            args:
+              - patch
+              - deployment/accounts
+              - -p
+              - '{"spec":{"template":{"spec":{"containers":[{"name":"accounts","image":"localhost:5000/accounts:v2","imagePullPolicy":"Always"}]}}}}'
+          - name: verify
+            image: registry.k8s.io/kubectl:v1.34.0
+            command: ["kubectl"]
+            args: ["rollout", "status", "deployment/accounts", "--timeout=180s"]
